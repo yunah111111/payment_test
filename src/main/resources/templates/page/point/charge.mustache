@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포인트 충전 테스트</title>
+    <link rel="stylesheet" href="/css/payment.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="page-header">
+        <p class="sub-title">PAYMENT SANDBOX</p>
+        <h1>포인트 충전</h1>
+        <p>결제사별 테스트 결제를 진행할 수 있습니다.</p>
+    </header>
+
+    <section class="charge-card">
+        <h2>충전 금액 선택</h2>
+
+        <div class="amount-list">
+            <label class="amount-option">
+                <input type="radio" name="amount" value="1000">
+                <span>1,000원</span>
+            </label>
+
+            <label class="amount-option">
+                <input type="radio" name="amount" value="5000">
+                <span>5,000원</span>
+            </label>
+
+            <label class="amount-option">
+                <input type="radio" name="amount" value="10000" checked>
+                <span>10,000원</span>
+            </label>
+
+            <label class="amount-option">
+                <input type="radio" name="amount" value="50000">
+                <span>50,000원</span>
+            </label>
+        </div>
+
+        <div class="selected-amount">
+            <p>선택한 충전 금액</p>
+            <strong id="selectedAmount">10,000원</strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>결제 수단 선택</h2>
+
+        <div class="payment-list">
+            <button type="button"
+                    class="payment-button toss"
+                    onclick="selectPayment('TOSS')">
+                <span>토스페이 테스트</span>
+                <small>Toss Payments</small>
+            </button>
+
+            <button type="button"
+                    class="payment-button naver"
+                    onclick="selectPayment('NAVER')">
+                <span>네이버페이 테스트</span>
+                <small>Naver Pay</small>
+            </button>
+        </div>
+
+        <p class="notice">
+            테스트 환경 전용 화면입니다.
+            실제 결제 및 포인트 지급은 아직 연결되지 않았습니다.
+        </p>
+    </section>
+</div>
+
+<script>
+    const amountInputs = document.querySelectorAll(
+            'input[name="amount"]'
+    );
+
+    const selectedAmount = document.getElementById('selectedAmount');
+
+    amountInputs.forEach(input => {
+        input.addEventListener('change', () => {
+            const amount = Number(input.value);
+            selectedAmount.textContent =
+                    amount.toLocaleString('ko-KR') + '원';
+        });
+    });
+
+    function selectPayment(provider) {
+        const amount = document.querySelector(
+                'input[name="amount"]:checked'
+        ).value;
+
+        alert(
+                '결제사: ' + provider +
+                '\n충전 금액: ' + Number(amount).toLocaleString('ko-KR') +
+                '원\n\n결제 API 연결 예정입니다.'
+        );
+    }
+</script>
+
+</body>
+</html>
