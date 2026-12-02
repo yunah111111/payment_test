@@ -1,4 +1,4 @@
-package com.example.test.page;
+package com.example.test.payment;
 
 public class PaymentService {
 }

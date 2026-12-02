@@ -5,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>포인트 충전 테스트</title>
-    <link rel="stylesheet" href="/css/payment.css">
-</head>
+    <link rel="stylesheet" href="/payment.css"></head>
 <body>
 
 <div class="container">
@@ -50,21 +49,23 @@
 
         <h2>결제 수단 선택</h2>
 
+
         <div class="payment-list">
             <button type="button"
                     class="payment-button toss"
                     onclick="selectPayment('TOSS')">
-                <span>토스페이 테스트</span>
-                <small>Toss Payments</small>
+                <span>토스페이로 결제하기</span>
+                <small>Toss Pay</small>
             </button>
 
             <button type="button"
-                    class="payment-button naver"
-                    onclick="selectPayment('NAVER')">
-                <span>네이버페이 테스트</span>
-                <small>Naver Pay</small>
+                    class="payment-button kakao"
+                    onclick="selectPayment('KAKAO')">
+                <span>카카오페이로 결제하기</span>
+                <small>Kakao Pay</small>
             </button>
         </div>
+
 
         <p class="notice">
             테스트 환경 전용 화면입니다.
