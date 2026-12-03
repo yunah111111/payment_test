@@ -1,4 +1,6 @@
 package com.example.test.entitlement;
 
-public class EntitlementAction {
+public enum EntitlementAction {
+    GRANT,      // 이용권 지급
+    REVOKE      // 이용권 회수
 }

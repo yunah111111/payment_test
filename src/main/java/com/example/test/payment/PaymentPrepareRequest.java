@@ -1,4 +1,7 @@
 package com.example.test.payment;
 
-public class PaymentPrepareRequest {
-}
+public record PaymentPrepareRequest(
+        String orderName,
+        Long amount,
+        String provider
+) {}

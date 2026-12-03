@@ -1,3 +1,31 @@
 spring:
+  config:
+    import: file:./.env[.properties]
+
   application:
-    name: test
+    name: payment-validation
+
+  datasource:
+    url: jdbc:h2:mem:payment_test
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+portone:
+  store-id: ${PORTONE_STORE_ID}
+  api-secret: ${PORTONE_API_SECRET}
+  channel:
+    toss: ${PORTONE_TOSS_CHANNEL_KEY}
+    kakao: ${PORTONE_KAKAO_CHANNEL_KEY}

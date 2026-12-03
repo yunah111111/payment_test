@@ -1,73 +1,67 @@
 package com.example.test.payment;
 
 import jakarta.persistence.*;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
+import java.time.LocalDateTime;
 
-import java.sql.Timestamp;
-
-// 결제 내역 엔티티 (포트원 V2)
-// - paymentId :  우리 서버가 발급한 결제 건 식별자 (유니크, 중복 지급 방지)
-// - amount : 결제 예정 금액 (실제로 결제는 포트원에서 처리를 한다 -> 응답 -> 실제 결제 금액 , 우리사이트 결제 금액 비교)
-@Getter
-@NoArgsConstructor
 @Entity
-@Table(name = "payment_tb")
+@Table(name = "payments")
 public class Payment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // 결제 건 식별자(같은 값이 두번 저장되지 않도록 유니크 처리)
-    @Column(unique = true, nullable = false, length = 100)
+    @Column(nullable = false, unique = true)
     private String paymentId;
 
-    // PG사 거래 번호 (결제 완료 되면 - 포트원 사이트에서 응답을 받음 , 추후 추적용)
-    private String pgTxId;
-
-    // 결제한 사용자
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
-
-    // 결제 금액 ( 충전할 포인트 )
     @Column(nullable = false)
-    private int amount;
+    private Long testUserId;
+
+    @Column(nullable = false)
+    private String orderName;
+
+    @Column(nullable = false)
+    private Long amount;
+
+    @Column(nullable = false)
+    private String provider;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false)
     private PaymentStatus status;
 
-    @CreationTimestamp
-    private Timestamp createdAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime paidAt;
 
-    @Builder
-    public Payment(String paymentId, User user, int amount) {
+    protected Payment() {}
+
+    public Payment(String paymentId, Long testUserId,
+                   String orderName, Long amount, String provider) {
         this.paymentId = paymentId;
-        this.user = user;
+        this.testUserId = testUserId;
+        this.orderName = orderName;
         this.amount = amount;
-        this.status = PaymentStatus.READY; // 처음에는 항상 결제 예정
+        this.provider = provider;
+        this.status = PaymentStatus.READY;
+        this.createdAt = LocalDateTime.now();
     }
 
-    // 편의 메서드 설계
-
-    // 결제를 요청한 사용자인지 확인
-    public boolean isOwner(Long userId) {
-        return this.user.getId().equals(userId);
+    public void complete() {
+        this.status = PaymentStatus.PAID;
+        this.paidAt = LocalDateTime.now();
     }
 
-    // 이미 처리(포인트 지급)된 결제인지 확인
-    public boolean isPaid() {
-        return this.status == PaymentStatus.PAID;
+    public void changeStatus(PaymentStatus status) {
+        this.status = status;
     }
 
-    // 추후 - 검증 통과 후 결제 완료로 변경 처리 (더티 체킹)
-    public void markPaid(String pgTxId) {
-        this.status = PaymentStatus.PAID; // 결제 상태를 완료로 변경
-        this.pgTxId = pgTxId; // null 값 허용
-    }
-
+    public Long getId() { return id; }
+    public String getPaymentId() { return paymentId; }
+    public Long getTestUserId() { return testUserId; }
+    public String getOrderName() { return orderName; }
+    public Long getAmount() { return amount; }
+    public String getProvider() { return provider; }
+    public PaymentStatus getStatus() { return status; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getPaidAt() { return paidAt; }
 }

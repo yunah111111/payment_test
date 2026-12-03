@@ -11,11 +11,6 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     @Query("SELECT p FROM Payment p WHERE p.paymentId = :paymentId")
     Optional<Payment> findByPaymentId(@Param("paymentId") String paymentId);
 
-    @Query("""
-        SELECT CASE WHEN COUNT(p) > 0 THEN true ELSE false END
-        FROM Payment p 
-        WHERE p.paymentId = :paymentId 
-    """)
+    @Query("SELECT COUNT(p) > 0 FROM Payment p WHERE p.paymentId = :paymentId")
     boolean existsByPaymentId(@Param("paymentId") String paymentId);
-
 }

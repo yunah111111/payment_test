@@ -1,4 +1,5 @@
 package com.example.test.payment;
 
-public class PaymentCompleteRequest {
-}
+public record PaymentCompleteRequest(
+        String paymentId
+) {}

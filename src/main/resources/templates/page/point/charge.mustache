@@ -1,106 +1,237 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>포인트 충전 테스트</title>
-    <link rel="stylesheet" href="/payment.css"></head>
-<body>
 
-<div class="container">
-    <header class="page-header">
-        <p class="sub-title">PAYMENT SANDBOX</p>
-        <h1>포인트 충전</h1>
-        <p>결제사별 테스트 결제를 진행할 수 있습니다.</p>
+    <title>결제 기술 검증</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+
+    <link rel="stylesheet" href="/css/payment.css">
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<main class="max-w-3xl mx-auto px-4 py-12">
+
+    <header class="mb-8">
+        <p class="text-sm font-semibold text-blue-600 mb-2">
+            PAYMENT TECHNICAL VALIDATION
+        </p>
+
+        <h1 class="text-3xl font-bold text-gray-900">
+            결제 테스트
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            PortOne V2를 이용한 토스페이 · 카카오페이 결제 검증
+        </p>
     </header>
 
-    <section class="charge-card">
-        <h2>충전 금액 선택</h2>
+    <!-- 사용자 정보 -->
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-5">
 
-        <div class="amount-list">
-            <label class="amount-option">
-                <input type="radio" name="amount" value="1000">
-                <span>1,000원</span>
-            </label>
+        <h2 class="text-lg font-bold mb-4">
+            1. 테스트 사용자
+        </h2>
 
-            <label class="amount-option">
-                <input type="radio" name="amount" value="5000">
-                <span>5,000원</span>
-            </label>
+        <label for="testUserId"
+               class="block text-sm font-medium text-gray-700 mb-2">
+            사용자 ID
+        </label>
 
-            <label class="amount-option">
-                <input type="radio" name="amount" value="10000" checked>
-                <span>10,000원</span>
-            </label>
+        <input
+                type="number"
+                id="testUserId"
+                min="1"
+                placeholder="테스트 사용자 ID 입력"
+                class="w-full border border-gray-300 rounded-lg px-4 py-3
+                   focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
 
-            <label class="amount-option">
-                <input type="radio" name="amount" value="50000">
-                <span>50,000원</span>
-            </label>
-        </div>
-
-        <div class="selected-amount">
-            <p>선택한 충전 금액</p>
-            <strong id="selectedAmount">10,000원</strong>
-        </div>
-
-        <div class="divider"></div>
-
-        <h2>결제 수단 선택</h2>
-
-
-        <div class="payment-list">
-            <button type="button"
-                    class="payment-button toss"
-                    onclick="selectPayment('TOSS')">
-                <span>토스페이로 결제하기</span>
-                <small>Toss Pay</small>
-            </button>
-
-            <button type="button"
-                    class="payment-button kakao"
-                    onclick="selectPayment('KAKAO')">
-                <span>카카오페이로 결제하기</span>
-                <small>Kakao Pay</small>
-            </button>
-        </div>
-
-
-        <p class="notice">
-            테스트 환경 전용 화면입니다.
-            실제 결제 및 포인트 지급은 아직 연결되지 않았습니다.
-        </p>
     </section>
-</div>
 
-<script>
-    const amountInputs = document.querySelectorAll(
-            'input[name="amount"]'
-    );
+    <!-- 결제 상품 -->
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-5">
 
-    const selectedAmount = document.getElementById('selectedAmount');
+        <h2 class="text-lg font-bold mb-4">
+            2. 결제 상품
+        </h2>
 
-    amountInputs.forEach(input => {
-        input.addEventListener('change', () => {
-            const amount = Number(input.value);
-            selectedAmount.textContent =
-                    amount.toLocaleString('ko-KR') + '원';
-        });
-    });
+        <div class="border border-gray-200 rounded-xl p-5">
 
-    function selectPayment(provider) {
-        const amount = document.querySelector(
-                'input[name="amount"]:checked'
-        ).value;
+            <div class="flex justify-between items-start">
+                <div>
+                    <h3 class="font-bold text-gray-900">
+                        30일 이용권
+                    </h3>
 
-        alert(
-                '결제사: ' + provider +
-                '\n충전 금액: ' + Number(amount).toLocaleString('ko-KR') +
-                '원\n\n결제 API 연결 예정입니다.'
-        );
-    }
-</script>
+                    <p class="text-sm text-gray-500 mt-1">
+                        결제 승인 완료 시 30일 이용권 지급
+                    </p>
+                </div>
+
+                <span class="text-sm bg-blue-50 text-blue-600
+                             px-3 py-1 rounded-full">
+                    이용권
+                </span>
+            </div>
+
+            <div class="border-t mt-5 pt-4 flex justify-between items-center">
+                <span class="text-gray-600">
+                    결제 금액
+                </span>
+
+                <strong class="text-2xl text-gray-900">
+                    10,000원
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 결제 수단 -->
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-5">
+
+        <h2 class="text-lg font-bold mb-4">
+            3. 결제 수단 선택
+        </h2>
+
+        <div class="grid grid-cols-2 gap-4">
+
+            <button
+                    type="button"
+                    id="tossPayButton"
+                    class="payment-method-button border-2 border-gray-200
+                       rounded-xl p-5 hover:border-blue-500">
+
+                <span class="block text-lg font-bold">
+                    토스페이
+                </span>
+
+                <span class="block text-xs text-gray-500 mt-2">
+                    Toss Pay
+                </span>
+
+            </button>
+
+            <button
+                    type="button"
+                    id="kakaoPayButton"
+                    class="payment-method-button border-2 border-gray-200
+                       rounded-xl p-5 hover:border-yellow-400">
+
+                <span class="block text-lg font-bold">
+                    카카오페이
+                </span>
+
+                <span class="block text-xs text-gray-500 mt-2">
+                    Kakao Pay
+                </span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- 결제 결과 -->
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-5">
+
+        <h2 class="text-lg font-bold mb-4">
+            4. 결제 결과
+        </h2>
+
+        <div id="paymentResult"
+             class="hidden rounded-xl p-4 text-sm"
+             role="status"
+             aria-live="polite">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-4">
+
+            <button
+                    type="button"
+                    id="completePaymentButton"
+                    class="bg-blue-600 text-white rounded-lg py-3
+                       font-semibold hover:bg-blue-700">
+                결제 승인 확인
+            </button>
+
+            <button
+                    type="button"
+                    id="cancelPaymentButton"
+                    class="bg-gray-200 text-gray-700 rounded-lg py-3
+                       font-semibold hover:bg-gray-300">
+                결제 취소
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- 환불 -->
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-5">
+
+        <h2 class="text-lg font-bold mb-4">
+            5. 전액 환불 테스트
+        </h2>
+
+        <label for="refundReason"
+               class="block text-sm font-medium text-gray-700 mb-2">
+            환불 사유
+        </label>
+
+        <input
+                type="text"
+                id="refundReason"
+                value="기술 검증을 위한 전액 환불"
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 mb-4"
+        >
+
+        <button
+                type="button"
+                id="refundButton"
+                class="w-full bg-red-500 text-white rounded-lg py-3
+                   font-semibold hover:bg-red-600">
+            전액 환불 요청
+        </button>
+
+    </section>
+
+    <!-- 이용권 상태 -->
+    <section class="bg-white rounded-2xl shadow-sm p-6">
+
+        <h2 class="text-lg font-bold mb-4">
+            6. 이용권 상태 확인
+        </h2>
+
+        <button
+                type="button"
+                id="entitlementButton"
+                class="w-full border border-gray-300 rounded-lg py-3
+                   font-semibold hover:bg-gray-50">
+            이용권 조회
+        </button>
+
+        <div id="entitlementResult"
+             class="hidden mt-4 rounded-xl bg-gray-50 p-4 text-sm"
+             role="status"
+             aria-live="polite">
+        </div>
+
+    </section>
+
+    <footer class="text-center text-xs text-gray-400 mt-8">
+        Payment Sandbox Technical Validation
+    </footer>
+
+</main>
+
+<script src="/js/payment.js"></script>
 
 </body>
 </html>
